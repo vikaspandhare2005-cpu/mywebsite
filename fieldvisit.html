@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoPune Field Visits</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f4f7f5;
+      color: #222;
+      line-height: 1.5;
+    }
+
+    /* Navbar */
+
+    .navbar {
+      width: 100%;
+      background: linear-gradient(to right, #1d7f45, #2bb673);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      color: white;
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-size: 17px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #d8ffe8;
+    }
+
+    /* Hero Section */
+
+    .hero {
+      width: 100%;
+      height: 320px;
+      background: url('https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?q=80&w=1200&auto=format&fit=crop') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-text h1 {
+      font-size: 52px;
+      margin-bottom: 12px;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Gallery Section */
+
+    .gallery-section {
+      padding: 60px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 40px;
+      color: #1d7f45;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #666;
+      font-size: 17px;
+    }
+
+    /* Gallery Grid */
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .gallery-card {
+      overflow: hidden;
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+      transition: 0.3s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      transition: 0.4s ease;
+    }
+
+    .gallery-card img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Footer */
+
+    footer {
+      background: #155f34;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+      font-size: 15px;
+    }
+
+    .YTVideo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 30px;
+    }
+
+    .YTVideo iframe {
+      width: 800px;
+      height: 450px;
+      border-radius: 12px;
+    }
+
+    .YTVideo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 70px 20px;
+    margin-top: 50px;
+
+    background: linear-gradient(135deg, #198e47, #5aa782, #5ea182);
+    
+    position: relative;
+    overflow: hidden;
+}
+
+/* Optional glowing circles in background */
+
+.YTVideo::before{
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    top: -80px;
+    left: -80px;
+    filter: blur(10px);
+}
+
+.YTVideo::after{
+    content: '';
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+    bottom: -70px;
+    right: -70px;
+    filter: blur(10px);
+}
+
+.YTVideo iframe{
+    width: 800px;
+    height: 450px;
+
+    border-radius: 20px;
+    border: 4px solid rgba(255,255,255,0.2);
+
+    box-shadow:
+      0 10px 30px rgba(0,0,0,0.4),
+      0 0 25px rgba(255,255,255,0.15);
+
+    z-index: 2;
+    transition: 0.4s ease;
+}
+
+/* Hover Effect */
+
+.YTVideo iframe:hover{
+    transform: scale(1.02);
+}
+
+.gallery-section {
+    padding: 60px 8%;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+      linear-gradient(rgba(255,255,255,0.88),
+      rgba(255,255,255,0.88)),
+
+      url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=1400&auto=format&fit=crop');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+/* Responsive */
+
+.section-title{
+    text-align: center;
+    margin-bottom: 50px;
+
+    background: linear-gradient(135deg, #1d7f45, #2bb673);
+    
+    padding: 35px 25px;
+    border-radius: 20px;
+
+    box-shadow:
+      0 8px 20px rgba(0,0,0,0.15);
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative Background Effect */
+
+.section-title::before{
+    content: '';
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    background: rgba(255,255,255,0.08);
+
+    border-radius: 50%;
+
+    top: -80px;
+    left: -60px;
+}
+
+.section-title::after{
+    content: '';
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    background: rgba(255,255,255,0.06);
+
+    border-radius: 50%;
+
+    bottom: -70px;
+    right: -50px;
+}
+
+.section-title h2{
+    font-size: 42px;
+    color: white;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 2;
+}
+
+.section-title p{
+    color: #e8fff1;
+    font-size: 17px;
+    position: relative;
+    z-index: 2;
+}
+@media(max-width:900px){
+    .YTVideo iframe{
+        width: 95%;
+        height: 400px;
+    }
+}
+
+@media(max-width:600px){
+    .YTVideo iframe{
+        height: 250px;
+    }
+}
+    /* Responsive */
+
+    @media(max-width:992px) {
+
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-text h1 {
+        font-size: 40px;
+      }
+    }
+
+    @media(max-width:600px) {
+
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        height: 240px;
+      }
+
+      .hero-text h1 {
+        font-size: 32px;
+      }
+
+      .section-title h2 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+
+  <div class="navbar">
+
+    <div class="logo">EcoPune</div>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="complaint.html">Complaint</a>
+      <a href="pickup.html">Pickup</a>
+      <a href="admin.html">Admin</a>
+      <a href="workers.html">Workers</a>
+      <a href="fieldvisit.html">Field Visits</a>
+      <a href="login.html">Logout</a>
+    </div>
+
+  </div>
+
+  <!-- Hero Section -->
+
+  <div class="hero">
+
+    <div class="hero-text">
+      <h1>Field Visit Gallery</h1>
+      <p>Ground level work done by EcoPune workers</p>
+    </div>
+
+  </div>
+
+  <!-- Gallery Section -->
+
+  <section class="gallery-section">
+
+    <div class="section-title">
+      <h2>Recent Field Visits</h2>
+      <p>Collection of waste management and cleanliness activities</p>
+    </div>
+
+    <div class="gallery">
+
+      <!-- Image 1 -->
+      <div class="gallery-card">
+        <img src="images/visit1.jpg" alt="">
+      </div>
+
+      <!-- Image 2 -->
+      <div class="gallery-card">
+        <img src="images/visit2.jpg" alt="">
+      </div>
+
+      <!-- Image 3 -->
+      <div class="gallery-card">
+        <img src="images/visit3.jpg" alt="">
+      </div>
+
+      <!-- Image 4 -->
+      <div class="gallery-card">
+        <img src="images/visit4.jpg" alt="">
+      </div>
+
+      <!-- Image 5 -->
+      <div class="gallery-card">
+        <img src="images/visit5.jpg" alt="">
+      </div>
+
+      <!-- Image 6 -->
+      <div class="gallery-card">
+        <img src="images/visit6.jpg" alt="">
+      </div>
+
+      <!-- Image 7 -->
+      <div class="gallery-card">
+        <img src="images/visit7.jpg" alt="">
+      </div>
+
+      <!-- Image 8 -->
+      <div class="gallery-card">
+        <img src="images/visit8.jpg" alt="">
+      </div>
+
+      <!-- Image 9 -->
+      <div class="gallery-card">
+        <img src="images/visit9.jpg" alt="">
+      </div>
+
+      <!-- Image 10 -->
+      <div class="gallery-card">
+        <img src="images/visit10.jpg" alt="">
+      </div>
+
+      <!-- Image 11 -->
+      <div class="gallery-card">
+        <img src="images/visit11.jpg" alt="">
+      </div>
+
+    </div>
+
+  </section>
+  <div class="YTVideo">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/sX1gfkhV8J8?autoplay=1&mute=1"
+      title="YouTube video player" frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <!-- Footer -->
+
+  <footer>
+    <p>© 2026 EcoPune | Clean City Green Future</p>
+  </footer>
+
+</body>
+
+</html>

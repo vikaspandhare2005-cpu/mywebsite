@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EcoPune Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(rgba(0,0,0,0.1),rgba(0,0,0,0.1)),
+    url("wastee-bg.jpg");
+    background-size:cover;
+    background-position:center;
+    color:white;
+}
+
+header{
+    background:#146c38;
+    padding:20px;
+    text-align:center;
+}
+
+nav{
+    background:#1f8f4d;
+    text-align:center;
+    padding:12px;
+
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#ffd700;
+}
+
+.hero{
+    max-width:900px;
+    margin:30px auto;
+    padding:25px;
+    background:rgba(255,255,255,0.12);
+    border-radius:15px;
+    backdrop-filter:blur(7px);
+}
+
+.hero h2{
+    text-align:center;
+}
+
+#stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+    margin-top:20px;
+}
+
+.stat-box{
+    background:rgba(255,255,255,0.15);
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    font-size:18px;
+}
+
+.cards{
+    max-width:1000px;
+    margin:20px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.12);
+    padding:20px;
+    border-radius:15px;
+    backdrop-filter:blur(6px);
+}
+
+.card h3{
+    margin-top:0;
+}
+
+select, button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    font-size:15px;
+}
+
+button{
+    background:#17b06b;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0d8a50;
+}
+
+.status-open{
+    color:#ffcc00;
+    font-weight:bold;
+}
+
+.status-progress{
+    color:#00d9ff;
+    font-weight:bold;
+}
+
+.status-resolved{
+    color:#00ff88;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>EcoPune Admin Dashboard</h1>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="complaint.html">Complaint</a>
+<a href="pickup.html">Pickup</a>
+<a href="admin.html">Admin</a>
+<a href="workers.html">Workers</a>
+ <a href="fieldvisit.html">Field Visits</a>
+<a href="login.html">Logout</a>
+<!-- <button onclick="logout()">Logout</button> -->
+</nav>
+
+<section class="hero">
+<h2>Dashboard Summary</h2>
+<div id="stats"></div>
+</section>
+
+<section class="cards" id="records"></section>
+
+<script>
+loadDashboard();
+
+function loadDashboard(){
+
+let complaints = JSON.parse(localStorage.getItem("complaints")) || [];
+let records = document.getElementById("records");
+let stats = document.getElementById("stats");
+
+records.innerHTML = "";
+
+let resolved = complaints.filter(c => c.status === "Resolved").length;
+let progress = complaints.filter(c => c.status === "In Progress").length;
+let open = complaints.length - resolved - progress;
+
+stats.innerHTML = `
+<div class="stat-box">Total Complaints <br><b>${complaints.length}</b></div>
+<div class="stat-box">Open <br><b>${open}</b></div>
+<div class="stat-box">In Progress <br><b>${progress}</b></div>
+<div class="stat-box">Resolved <br><b>${resolved}</b></div>
+`;
+
+complaints.forEach((item,index)=>{
+
+if(!item.status){
+item.status = "Open";
+}
+
+let colorClass = "";
+
+if(item.status === "Open") colorClass = "status-open";
+if(item.status === "In Progress") colorClass = "status-progress";
+if(item.status === "Resolved") colorClass = "status-resolved";
+
+records.innerHTML += `
+<div class="card">
+<h3>Complaint ${index+1}</h3>
+
+<p><b>Name:</b> ${item.name}</p>
+<p><b>Area:</b> ${item.area}</p>
+<p><b>Waste Type:</b> ${item.type}</p>
+<p><b>Description:</b> ${item.description}</p>
+
+<p><b>Status:</b> 
+<span class="${colorClass}">${item.status}</span></p>
+
+<select onchange="changeStatus(${index}, this.value)">
+<option value="Open" ${item.status==="Open"?"selected":""}>Open</option>
+<option value="In Progress" ${item.status==="In Progress"?"selected":""}>In Progress</option>
+<option value="Resolved" ${item.status==="Resolved"?"selected":""}>Resolved</option>
+</select>
+
+<button onclick="resolveComplaint(${index})">
+Mark as Resolved
+</button>
+
+</div>
+`;
+});
+
+localStorage.setItem("complaints", JSON.stringify(complaints));
+}
+
+function changeStatus(index,newStatus){
+
+let complaints = JSON.parse(localStorage.getItem("complaints")) || [];
+complaints[index].status = newStatus;
+
+localStorage.setItem("complaints", JSON.stringify(complaints));
+
+loadDashboard();
+}
+
+function resolveComplaint(index){
+
+let complaints = JSON.parse(localStorage.getItem("complaints")) || [];
+
+complaints[index].status = "Resolved";
+
+localStorage.setItem("complaints", JSON.stringify(complaints));
+
+loadDashboard();
+}
+
+</script>
+<script>
+function logout(){
+
+localStorage.removeItem("loggedInUser");
+localStorage.removeItem("loggedRole");
+
+window.location.href = "login.html";
+
+}
+
+function logout(){
+
+localStorage.removeItem("loggedInUser");
+localStorage.removeItem("loggedRole");
+
+window.location.href = "index.html";
+
+}
+</script>
+
+</body>
+</html>

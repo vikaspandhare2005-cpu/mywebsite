@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Waste Pickup Request - EcoPune</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+    url("wastee-bg.jpg");
+    background-size:cover;
+    background-position:center;
+    color:white;
+}
+
+header{
+    background:#146c38;
+    text-align:center;
+    padding:20px;
+}
+
+nav{
+    background:#1f8f4d;
+    text-align:center;
+    padding:12px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#ffd700;
+}
+
+.hero{
+    max-width:650px;
+    margin:40px auto;
+    background:rgba(255,255,255,0.12);
+    padding:30px;
+    border-radius:15px;
+    backdrop-filter:blur(8px);
+}
+
+.hero h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+label{
+    display:block;
+    margin-top:12px;
+    font-weight:bold;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    margin-top:6px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.btn{
+    width:100%;
+    padding:14px;
+    margin-top:20px;
+    border:none;
+    border-radius:8px;
+    background:#17b06b;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#0c8a4d;
+}
+
+.error{
+    color:#ffb3b3;
+    font-size:14px;
+    margin-top:5px;
+}
+
+.note{
+    font-size:14px;
+    margin-top:10px;
+    color:#ddd;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Waste Pickup Request</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="complaint.html">Complaint</a>
+  <a href="pickup.html">Pickup</a>
+  <a href="admin.html">Admin</a>
+  <a href="workers.html">Workers</a>
+  <a href="fieldvisit.html">Field Visits</a>
+  <a href="login.html">Logout</a>
+
+  <!-- <button onclick="logout()">Logout</button> -->
+</nav>
+
+<section class="hero">
+
+<h2>Schedule Pickup</h2>
+
+<form id="pickupForm">
+
+<label>Your Name</label>
+<input 
+type="text" 
+id="pname" 
+placeholder="Enter your full name"
+required
+minlength="3"
+maxlength="30"
+pattern="[A-Za-z ]+"
+title="Name should contain only letters and spaces">
+<div class="error" id="nameError"></div>
+
+<label>Pickup Address</label>
+<input type="text" id="address" placeholder="Enter full pickup address" required>
+<div class="error" id="addressError"></div>
+
+<label>Waste Type</label>
+<select id="ptype" required>
+<option value="">Select Waste Type</option>
+<option>Plastic Waste</option>
+<option>Wet Waste</option>
+<option>Dry Waste</option>
+<option>E-Waste</option>
+<option>Furniture Waste</option>
+<option>Construction Waste</option>
+</select>
+<div class="error" id="typeError"></div>
+
+<label>Pickup Date</label>
+<input type="date" id="date" required>
+<div class="error" id="dateError"></div>
+
+<label>Preferred Time</label>
+<select id="time" required>
+<option value="">Select Time Slot</option>
+<option>09:00 AM - 11:00 AM</option>
+<option>11:00 AM - 01:00 PM</option>
+<option>02:00 PM - 04:00 PM</option>
+<option>04:00 PM - 06:00 PM</option>
+</select>
+<div class="error" id="timeError"></div>
+
+<button type="submit" class="btn">Request Pickup</button>
+
+<div class="note">
+Pickup team will contact you after confirmation.
+</div>
+
+</form>
+</section>
+
+<script>
+let today = new Date().toISOString().split("T")[0];
+document.getElementById("date").setAttribute("min", today);
+
+document.getElementById("pickupForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let valid = true;
+
+let name = document.getElementById("pname").value.trim();
+let address = document.getElementById("address").value.trim();
+let type = document.getElementById("ptype").value;
+let date = document.getElementById("date").value;
+let time = document.getElementById("time").value;
+
+document.querySelectorAll(".error").forEach(el => el.innerHTML = "");
+
+if(name.length < 3){
+document.getElementById("nameError").innerHTML = "Name must be at least 3 characters";
+valid = false;
+}
+
+if(address.length < 10){
+document.getElementById("addressError").innerHTML = "Please enter full address";
+valid = false;
+}
+
+if(type === ""){
+document.getElementById("typeError").innerHTML = "Select waste type";
+valid = false;
+}
+
+if(date === ""){
+document.getElementById("dateError").innerHTML = "Choose pickup date";
+valid = false;
+}
+
+if(time === ""){
+document.getElementById("timeError").innerHTML = "Select time slot";
+valid = false;
+}
+
+if(valid){
+
+let pickups = JSON.parse(localStorage.getItem("pickups")) || [];
+
+pickups.push({
+name:name,
+address:address,
+type:type,
+date:date,
+time:time
+});
+
+localStorage.setItem("pickups", JSON.stringify(pickups));
+
+alert("Pickup Request Submitted Successfully!");
+
+document.getElementById("pickupForm").reset();
+}
+});
+
+function logout(){
+
+localStorage.removeItem("loggedInUser");
+localStorage.removeItem("loggedRole");
+
+window.location.href = "index.html";
+}
+
+
+</script>
+
+</body>
+</html>

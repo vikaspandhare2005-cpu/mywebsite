@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EcoPune Login / Sign Up</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* FULL PAGE BACKGROUND */
+body{
+margin:0;
+padding:0;
+font-family:Arial, sans-serif;
+min-height:100vh;
+
+background:
+linear-gradient(
+rgba(255,255,255,0.72),
+rgba(255,255,255,0.72)
+),
+url("waste-bg.jpg");
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+}
+
+/* LOGIN CONTAINER */
+.container{
+max-width:430px;
+margin:70px auto;
+padding:30px;
+background:rgba(255,255,255,0.85);
+backdrop-filter:blur(8px);
+border-radius:16px;
+color:#111;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* HEADINGS */
+h1{
+text-align:center;
+margin-bottom:10px;
+color:#146c38;
+}
+
+p{
+text-align:center;
+color:#444;
+margin-bottom:20px;
+}
+
+/* TABS */
+.tabs{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+.tabs button{
+flex:1;
+padding:12px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+.activeTab{
+background:#17b06b;
+color:white;
+}
+
+.normalTab{
+background:#ddd;
+color:#111;
+}
+
+.normalTab:hover{
+background:#cfcfcf;
+}
+
+/* FORM */
+label{
+display:block;
+margin-top:12px;
+font-weight:bold;
+}
+
+input, select{
+width:100%;
+padding:12px;
+margin-top:7px;
+border:none;
+border-radius:8px;
+font-size:15px;
+outline:none;
+background:#f4f4f4;
+}
+
+/* BUTTON */
+.submitBtn{
+width:100%;
+padding:14px;
+margin-top:20px;
+border:none;
+border-radius:8px;
+background:#17b06b;
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.submitBtn:hover{
+background:#0c8a4d;
+}
+
+/* MESSAGES */
+.error{
+margin-top:10px;
+color:#ff4d4d;
+text-align:center;
+font-size:14px;
+}
+
+.success{
+color:#2ecc71;
+}
+
+/* MOBILE */
+@media(max-width:500px){
+
+.container{
+margin:20px;
+padding:25px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>EcoPune Portal</h1>
+<p>Login or Create New Account</p>
+
+<div class="tabs">
+<button id="loginTab" class="activeTab" onclick="showLogin()">Login</button>
+<button id="signupTab" class="normalTab" onclick="showSignup()">Sign Up</button>
+</div>
+
+<!-- LOGIN FORM -->
+<form id="loginForm">
+
+<label>Role</label>
+<select id="loginRole" required>
+<option value="">Select Role</option>
+<option value="admin">Admin</option>
+<option value="worker">Worker</option>
+</select>
+
+<label>Username</label>
+<input type="text" id="loginUser" required>
+
+<label>Password</label>
+<input type="password" id="loginPass" required>
+
+<button type="submit" class="submitBtn">Login</button>
+
+<div class="error" id="loginMsg"></div>
+
+</form>
+
+<!-- SIGNUP FORM -->
+<form id="signupForm" style="display:none;">
+
+<label>Role</label>
+<select id="signupRole" required>
+<option value="">Select Role</option>
+<option value="admin">Admin</option>
+<option value="worker">Worker</option>
+</select>
+
+<label>Create Username</label>
+<input type="text" id="signupUser" required>
+
+<label>Create Password</label>
+<input type="password" id="signupPass" minlength="4" required>
+
+<label>Confirm Password</label>
+<input type="password" id="confirmPass" required>
+
+<button type="submit" class="submitBtn">Create Account</button>
+
+<div class="error" id="signupMsg"></div>
+
+</form>
+
+</div>
+
+<script>
+
+function showLogin(){
+document.getElementById("loginForm").style.display = "block";
+document.getElementById("signupForm").style.display = "none";
+
+document.getElementById("loginTab").className = "activeTab";
+document.getElementById("signupTab").className = "normalTab";
+}
+
+function showSignup(){
+document.getElementById("loginForm").style.display = "none";
+document.getElementById("signupForm").style.display = "block";
+
+document.getElementById("loginTab").className = "normalTab";
+document.getElementById("signupTab").className = "activeTab";
+}
+
+/* SIGNUP */
+document.getElementById("signupForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let role = document.getElementById("signupRole").value;
+let user = document.getElementById("signupUser").value.trim();
+let pass = document.getElementById("signupPass").value.trim();
+let confirm = document.getElementById("confirmPass").value.trim();
+
+let msg = document.getElementById("signupMsg");
+msg.className = "error";
+msg.innerHTML = "";
+
+if(pass !== confirm){
+msg.innerHTML = "Passwords do not match";
+return;
+}
+
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+let exists = users.find(u => u.username === user);
+
+if(exists){
+msg.innerHTML = "Username already exists";
+return;
+}
+
+users.push({
+role:role,
+username:user,
+password:pass
+});
+
+localStorage.setItem("users", JSON.stringify(users));
+
+msg.className = "error success";
+msg.innerHTML = "Account Created Successfully";
+
+document.getElementById("signupForm").reset();
+
+setTimeout(()=>{
+showLogin();
+},1000);
+
+});
+
+/* LOGIN */
+document.getElementById("loginForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let role = document.getElementById("loginRole").value;
+let user = document.getElementById("loginUser").value.trim();
+let pass = document.getElementById("loginPass").value.trim();
+
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+let found = users.find(u =>
+u.role === role &&
+u.username === user &&
+u.password === pass
+);
+
+let msg = document.getElementById("loginMsg");
+msg.innerHTML = "";
+
+if(found){
+
+localStorage.setItem("loggedInUser", user);
+localStorage.setItem("loggedRole", role);
+
+if(role === "admin"){
+window.location.href = "admin.html";
+}else{
+window.location.href = "workers.html";
+}
+
+}else{
+msg.innerHTML = "Invalid Login Details";
+}
+
+});
+
+</script>
+
+</body>
+</html>

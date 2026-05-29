@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoPune Workers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>EcoPune Workers Panel</h1>
+</header>
+
+<nav>
+<a href="home.html">Home</a>
+<a href="complaint.html">Complaint</a>
+<a href="pickup.html">Pickup</a>
+<a href="admin.html">Admin</a>
+<a href="workers.html">Workers</a>
+<a href="fieldvisit.html">Field Visits</a>
+<a href="login.html">Logout</a>
+<!-- <button onclick="logout()">Logout</button> -->
+</nav>
+<section class="hero">
+<h2>Add Worker</h2>
+
+<form onsubmit="saveWorker(event)">
+
+<input type="text" id="workerName" placeholder="Worker Name" required>
+
+<input type="number" id="workerAge" placeholder="Age" required>
+
+<input type="text" id="workerArea" placeholder="Work Area" required>
+
+<select id="workerShift" required>
+<option value="">Select Shift</option>
+<option>Morning</option>
+<option>Afternoon</option>
+<option>Night</option>
+</select>
+
+<select id="workerStatus" required>
+<option value="">Select Status</option>
+<option>Active</option>
+<option>Inactive</option>
+</select>
+
+<button type="submit" class="btn">Add Worker</button>
+
+</form>
+</section>
+<section class="cards" id="workerRecords"></section>
+
+<script>
+
+loadWorkers();
+
+function saveWorker(event){
+
+event.preventDefault();
+
+let workers = JSON.parse(localStorage.getItem("workers")) || [];
+
+workers.push({
+name:document.getElementById("workerName").value,
+age:document.getElementById("workerAge").value,
+area:document.getElementById("workerArea").value,
+shift:document.getElementById("workerShift").value,
+status:document.getElementById("workerStatus").value
+});
+
+localStorage.setItem("workers", JSON.stringify(workers));
+
+alert("Worker Added Successfully");
+
+loadWorkers();
+
+document.querySelector("form").reset();
+}
+function loadWorkers(){
+
+let workers = JSON.parse(localStorage.getItem("workers")) || [];
+
+let output = "";
+
+workers.forEach((w,i)=>{
+
+output += `
+<div class="card">
+<h3>${w.name}</h3>
+
+<p><b>Age:</b> ${w.age}</p>
+<p><b>Area:</b> ${w.area}</p>
+<p><b>Shift:</b> ${w.shift}</p>
+<p><b>Status:</b> ${w.status}</p>
+
+<button onclick="deleteWorker(${i})">
+Delete
+</button>
+</div>
+`;
+
+});
+
+document.getElementById("workerRecords").innerHTML = output;
+}
+function deleteWorker(index){
+
+let workers = JSON.parse(localStorage.getItem("workers")) || [];
+
+workers.splice(index,1);
+
+localStorage.setItem("workers", JSON.stringify(workers));
+
+loadWorkers();
+}
+
+function logout(){
+localStorage.removeItem("loggedInUser");
+localStorage.removeItem("loggedRole");
+window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
